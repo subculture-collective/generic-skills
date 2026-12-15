@@ -1,0 +1,89 @@
+name: Release
+run-name: Release ${{ github.event.inputs.tag || github.ref_name }}
+
+# A version tag (v0.1.0) validates the tagged commit, packs it once, publishes
+# that tarball to public npm through trusted publishing and attaches it to a
+# GitHub release. "Run workflow" with an existing tag and publish off validates,
+# checks that npm trusts this workflow and changes nothing.
+'on':
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag, for example v0.1.0
+        required: true
+      publish:
+        description: Publish (off checks only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  PUBLISH: ${{ github.event_name == 'push' || github.event.inputs.publish == 'true' }}
+
+jobs:
+  npm:
+    if: github.repository == 'subculture-collective/generic-skills'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      # Trusted publishing: npm exchanges this job's OIDC token for a one-time
+      # publish token, so no NPM_TOKEN secret is needed.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Check the tag
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]] || { echo "Not a release tag: $TAG"; exit 1; }
+          version="$(node -p 'require("./package.json").version')"
+          [ "v$version" = "$TAG" ] || { echo "package.json is $version but the tag is $TAG"; exit 1; }
+      - name: Validate
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python scripts/validate.py
+      - name: Pack
+        shell: bash
+        run: |
+          tarball="$(npm pack --json | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0))[0].filename)')"
+          sha256sum "$tarball" > "$tarball.sha256"
+          echo "TARBALL=$tarball" >> "$GITHUB_ENV"
+          cat "$tarball.sha256"
+      - name: Check npm
+        if: env.PUBLISH != 'true'
+        run: bash scripts/npm-release.sh check "$TARBALL"
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        run: bash scripts/npm-release.sh publish "$TARBALL"
+      - name: GitHub release
+        if: env.PUBLISH == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          prerelease=(); [[ "$TAG" == *-* ]] && prerelease=(--prerelease --latest=false)
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "$TAG" "${prerelease[@]}" \
+              --notes "npm: [@subcult/patstack@${TAG#v}](https://www.npmjs.com/package/@subcult/patstack/v/${TAG#v})"
+          fi
+          gh release upload "$TAG" "$TARBALL" "$TARBALL.sha256" --clobber

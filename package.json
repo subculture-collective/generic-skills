@@ -5,7 +5,7 @@
   "license": "GPL-3.0-or-later AND MIT AND Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://git.subcult.tv/subculture-collective/generic-skills.git"
+    "url": "git+https://github.com/subculture-collective/generic-skills.git"
   },
   "homepage": "https://subsets.subcult.tv",
   "keywords": [
