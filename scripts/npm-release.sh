@@ -51,6 +51,8 @@ for registry in "$gitea" "$public"; do
     echo "$label: $name@$version already published; skipping"
   else
     npm publish "$tarball" --registry "$registry" --access public --tag "$dist_tag"
+    # npm processes a new version for a few minutes before serving it.
+    for _ in $(seq 60); do published "$registry" && break; sleep 10; done
   fi
   integrity="$(npm view "$name@$version" dist.integrity --registry "$registry")"
   expected="sha512-$(openssl dgst -sha512 -binary "$tarball" | base64 -w0)"
