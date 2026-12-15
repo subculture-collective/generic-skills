@@ -2,76 +2,73 @@
 
 ![Generic Skills repository banner](assets/brand/banner.png)
 
-A collection of 49 skills for coding agents, covering software development, code review, debugging, security, research and writing. A skill is a folder with a `SKILL.md` entrypoint plus the references and helper scripts it uses; agents such as Codex, Claude Code and OpenCode load it when a task matches its description.
+A collection of 39 skills for coding agents, covering software development, code review, debugging, security, research and writing. A skill is a folder with a `SKILL.md` entrypoint plus the references and helper scripts it uses; agents such as Codex, Claude Code and OpenCode load it when a task matches its description.
 
 This is the portable edition of [patstack](https://github.com/subculture-collective/patstack), with personal and organization-specific details removed.
 
 ## Install
 
-Clone the repository and copy the skill folders you want into your agent's skill directory, for example `~/.codex/skills/` for Codex or `~/.claude/skills/` for Claude Code:
+Download the package from npm and copy the skill folders you want into your agent's skill directory, for example `~/.claude/skills/` for Claude Code or `~/.codex/skills/` for Codex:
+
+```sh
+npm pack @subcult/patstack
+tar -xzf subcult-patstack-*.tgz
+cp -R package/skills/fix-bugs ~/.claude/skills/
+```
+
+Or clone the repository, which has the same `skills/` folder:
 
 ```sh
 git clone https://github.com/subculture-collective/generic-skills.git
-cp -R generic-skills/skills/bug-tracer ~/.codex/skills/
 ```
 
-Copy a whole folder so its references and scripts stay together, and check for an existing skill of the same name before replacing it. Start a new agent session afterwards so the client discovers the skill. How tools are invoked depends on the client.
+[Subsets](https://github.com/subculture-collective/subsets) can install the package as its `patstack` pack with `subsets pack add patstack`.
 
-The repository is also packaged as `@subcult/patstack`, which [Subsets](https://github.com/subculture-collective/subsets) can install as its `patstack` pack. That package is not published on the public npm registry.
+Copy a whole folder so its references and scripts stay together, and check for an existing skill of the same name before replacing it. Start a new agent session afterwards so the client discovers the skill. How tools are invoked depends on the client.
 
 Skills only give instructions. They do not grant an agent permission to publish, deploy, delete or change external services.
 
 ## Included skills
 
-- [`api-contract-smith`](skills/api-contract-smith/SKILL.md)
-- [`auth-gatekeeper`](skills/auth-gatekeeper/SKILL.md)
-- [`bash-script-craft`](skills/bash-script-craft/SKILL.md)
-- [`behavior-proof`](skills/behavior-proof/SKILL.md)
-- [`boundary-drafter`](skills/boundary-drafter/SKILL.md)
-- [`bug-tracer`](skills/bug-tracer/SKILL.md)
-- [`build-sequencer`](skills/build-sequencer/SKILL.md)
-- [`bus-factor-map`](skills/bus-factor-map/SKILL.md)
-- [`cf-edge-deploy`](skills/cf-edge-deploy/SKILL.md)
-- [`ci-medic`](skills/ci-medic/SKILL.md)
-- [`cli-contract-smith`](skills/cli-contract-smith/SKILL.md)
-- [`dep-source-clone`](skills/dep-source-clone/SKILL.md)
-- [`dep-upgrade-pilot`](skills/dep-upgrade-pilot/SKILL.md)
-- [`diff-inspector`](skills/diff-inspector/SKILL.md)
-- [`eval-bench`](skills/eval-bench/SKILL.md)
-- [`git-surgery`](skills/git-surgery/SKILL.md)
-- [`gitea-fleet-tidy`](skills/gitea-fleet-tidy/SKILL.md)
-- [`go-craft`](skills/go-craft/SKILL.md)
-- [`mcp-server-forge`](skills/mcp-server-forge/SKILL.md)
-- [`mcp-wire-tracer`](skills/mcp-wire-tracer/SKILL.md)
-- [`mtls-trust-chain`](skills/mtls-trust-chain/SKILL.md)
-- [`perf-hotpath-probe`](skills/perf-hotpath-probe/SKILL.md)
-- [`pg-plan-reader`](skills/pg-plan-reader/SKILL.md)
-- [`playwright-cli-driver`](skills/playwright-cli-driver/SKILL.md)
+- [`bash-scripts`](skills/bash-scripts/SKILL.md)
+- [`build-and-fix-auth`](skills/build-and-fix-auth/SKILL.md)
+- [`build-and-fix-ci`](skills/build-and-fix-ci/SKILL.md)
+- [`build-and-fix-observability`](skills/build-and-fix-observability/SKILL.md)
+- [`build-apis`](skills/build-apis/SKILL.md)
+- [`build-cli-tools`](skills/build-cli-tools/SKILL.md)
+- [`build-mcp-servers`](skills/build-mcp-servers/SKILL.md)
+- [`build-rag-pipelines`](skills/build-rag-pipelines/SKILL.md)
+- [`control-browser-and-desktop`](skills/control-browser-and-desktop/SKILL.md)
+- [`define-requirements`](skills/define-requirements/SKILL.md)
+- [`design-architecture`](skills/design-architecture/SKILL.md)
+- [`evaluate-llm-behavior`](skills/evaluate-llm-behavior/SKILL.md)
+- [`fix-bugs`](skills/fix-bugs/SKILL.md)
+- [`fix-mcp-connections`](skills/fix-mcp-connections/SKILL.md)
+- [`golang`](skills/golang/SKILL.md)
+- [`handoff-and-recall-work`](skills/handoff-and-recall-work/SKILL.md)
+- [`improve-performance`](skills/improve-performance/SKILL.md)
+- [`investigate-code`](skills/investigate-code/SKILL.md)
+- [`manage-deployment-secrets`](skills/manage-deployment-secrets/SKILL.md)
+- [`manage-git-and-prs`](skills/manage-git-and-prs/SKILL.md)
+- [`manage-roadmaps-and-issues`](skills/manage-roadmaps-and-issues/SKILL.md)
+- [`map-codebase`](skills/map-codebase/SKILL.md)
+- [`plan-and-implement-changes`](skills/plan-and-implement-changes/SKILL.md)
+- [`postgres`](skills/postgres/SKILL.md)
 - [`privacy-controls`](skills/privacy-controls/SKILL.md)
-- [`prose-unslop`](skills/prose-unslop/SKILL.md)
-- [`python-uv-workbench`](skills/python-uv-workbench/SKILL.md)
-- [`react-render-tuner`](skills/react-render-tuner/SKILL.md)
-- [`red-green-loop`](skills/red-green-loop/SKILL.md)
-- [`relay-baton`](skills/relay-baton/SKILL.md)
-- [`repo-atlas`](skills/repo-atlas/SKILL.md)
-- [`retrieval-pipeline`](skills/retrieval-pipeline/SKILL.md)
-- [`roadmap-slicer`](skills/roadmap-slicer/SKILL.md)
-- [`rust-ownership-async`](skills/rust-ownership-async/SKILL.md)
-- [`safe-refactor-pass`](skills/safe-refactor-pass/SKILL.md)
-- [`schema-migrator`](skills/schema-migrator/SKILL.md)
-- [`scope-grill`](skills/scope-grill/SKILL.md)
-- [`secret-rotation-flow`](skills/secret-rotation-flow/SKILL.md)
-- [`secure-code-audit`](skills/secure-code-audit/SKILL.md)
-- [`setup-wizard-script`](skills/setup-wizard-script/SKILL.md)
-- [`ship-check`](skills/ship-check/SKILL.md)
-- [`stride-threat-map`](skills/stride-threat-map/SKILL.md)
-- [`sweep-rewriter`](skills/sweep-rewriter/SKILL.md)
-- [`tech-doc-writer`](skills/tech-doc-writer/SKILL.md)
-- [`telemetry-signal-forge`](skills/telemetry-signal-forge/SKILL.md)
+- [`python-projects`](skills/python-projects/SKILL.md)
+- [`react-and-nextjs`](skills/react-and-nextjs/SKILL.md)
+- [`refactor-code`](skills/refactor-code/SKILL.md)
+- [`review-code-changes`](skills/review-code-changes/SKILL.md)
+- [`rust`](skills/rust/SKILL.md)
+- [`style-web-ui`](skills/style-web-ui/SKILL.md)
+- [`test-driven-development`](skills/test-driven-development/SKILL.md)
+- [`threat-modeling`](skills/threat-modeling/SKILL.md)
 - [`throwaway-prototype`](skills/throwaway-prototype/SKILL.md)
-- [`ts-type-design`](skills/ts-type-design/SKILL.md)
-- [`ui-craft`](skills/ui-craft/SKILL.md)
-- [`wcag-a11y-audit`](skills/wcag-a11y-audit/SKILL.md)
+- [`typescript`](skills/typescript/SKILL.md)
+- [`upgrade-major-versions`](skills/upgrade-major-versions/SKILL.md)
+- [`verify-implementation`](skills/verify-implementation/SKILL.md)
+- [`write-and-revise-nonfiction`](skills/write-and-revise-nonfiction/SKILL.md)
+- [`write-plainly`](skills/write-plainly/SKILL.md)
 
 ## Validation
 
@@ -81,6 +78,10 @@ python3 scripts/validate.py
 ```
 
 The validator checks each entrypoint's frontmatter and local links, that every skill has a license, that the skill list matches `provenance.json`, and that every file matches its reviewed SHA-256 hash in `provenance.json`. It does not run helper scripts or test skills in an agent.
+
+## Releasing
+
+Set the version in `package.json`, refresh its hash in `provenance.json`, merge, then tag the commit on `main` (`v0.1.0`) and push the tag. `.github/workflows/release.yml` validates it, publishes `@subcult/patstack` to npm through trusted publishing and creates the GitHub release.
 
 ## Contributing
 

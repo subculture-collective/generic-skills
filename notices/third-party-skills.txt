@@ -1,0 +1,108 @@
+Third-party skill notices
+
+Parts of the skills listed below are copied or adapted from these projects.
+Other notices are in this folder and beside the material they cover.
+
+===== https://github.com/mattpocock/skills =====
+
+MIT License
+Copyright (c) 2026 Matt Pocock
+
+Used in: define-requirements, design-architecture, fix-bugs, handoff-and-recall-work,
+build-and-fix-ci, manage-roadmaps-and-issues, plan-and-implement-changes,
+refactor-code, test-driven-development, throwaway-prototype, typescript,
+write-and-revise-nonfiction
+
+===== https://github.com/cursor/plugins (pstack) =====
+
+MIT License
+Copyright (c) 2026 Lauren Tan
+
+Used in: design-architecture, handoff-and-recall-work, investigate-code,
+plan-and-implement-changes, review-code-changes, typescript,
+verify-implementation, write-plainly, write-and-revise-nonfiction
+
+===== https://github.com/cursor/plugins (cursor-team-kit, thermos, pr-review-canvas, cli-for-agent) =====
+
+MIT License
+Copyright (c) 2026 Cursor
+
+Used in: build-and-fix-ci, build-cli-tools, manage-git-and-prs, refactor-code,
+review-code-changes, verify-implementation
+
+===== https://github.com/wshobson/agents =====
+
+MIT License
+Copyright (c) 2024 Seth Hobson
+
+Used in: bash-scripts, build-and-fix-ci, build-and-fix-observability, build-apis,
+build-rag-pipelines, design-architecture, evaluate-llm-behavior, golang,
+handoff-and-recall-work, manage-deployment-secrets, manage-git-and-prs,
+postgres, privacy-controls, python-projects, react-and-nextjs,
+review-code-changes, rust, style-web-ui, threat-modeling, typescript,
+upgrade-major-versions
+
+===== https://github.com/Jeffallan/claude-skills =====
+
+MIT License
+Copyright (c) 2025
+
+Used in: build-apis, build-cli-tools, golang, postgres, typescript
+
+===== https://github.com/obra/superpowers =====
+
+MIT License
+Copyright (c) 2025 Jesse Vincent
+
+Used in: define-requirements, fix-bugs, manage-git-and-prs,
+plan-and-implement-changes, review-code-changes, test-driven-development
+
+===== https://github.com/jwynia/agent-skills =====
+
+MIT License
+Author: jwynia (each skill declares "license: MIT"; the repository has no
+license file or copyright line)
+
+Used in: handoff-and-recall-work, investigate-code, typescript,
+write-and-revise-nonfiction
+
+===== https://github.com/alvinunreal/oh-my-opencode-slim =====
+
+MIT License
+Copyright (c) 2025
+
+Used in: investigate-code, manage-git-and-prs, manage-roadmaps-and-issues,
+map-codebase, refactor-code
+
+===== https://github.com/xixu-me/skills =====
+
+MIT License
+Copyright (c) 2026 Xi Xu
+
+Used in: manage-git-and-prs, manage-roadmaps-and-issues, write-and-revise-nonfiction
+
+===== MIT License terms (all projects above) =====
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===== https://github.com/vercel-labs/agent-browser =====
+
+Apache License 2.0, full text in apache-2.0-skills.txt. Modified.
+
+Used in: control-browser-and-desktop (ref-snapshot-browser procedure)
