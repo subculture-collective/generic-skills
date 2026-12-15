@@ -33,7 +33,7 @@ jobs:
   npm:
     if: github.repository == 'subculture-collective/generic-skills'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: write
       # Trusted publishing: npm exchanges this job's OIDC token for a one-time
